@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type SleekLogoProps = {
@@ -11,42 +10,23 @@ export function SleekLogo({ className, variant = "full" }: SleekLogoProps) {
     return (
       <span
         className={cn(
-          "relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm border border-black/5",
+          "inline-block size-9 sm:size-10 rounded-[12px] bg-[var(--color-brand-primary,#0b6b45)] shrink-0",
           className
         )}
-        aria-hidden
-      >
-        <Image
-          src="/sleek-logo.png"
-          alt="Sleek Logo"
-          width={36}
-          height={36}
-          className="h-full w-full object-contain"
-        />
-      </span>
+        aria-hidden="true"
+      />
     );
   }
 
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <div className="relative h-9 w-9 overflow-hidden rounded-xl bg-white p-1 shadow-sm border border-black/5 flex items-center justify-center">
-        <Image
-          src="/sleek-logo.png"
-          alt="Sleek"
-          width={36}
-          height={36}
-          priority
-          className="h-full w-full object-contain"
-        />
-      </div>
-      <div className="flex items-center gap-1.5">
-        <span className="font-display font-black text-xl tracking-tight text-gray-950 uppercase">
-          Sleek
-        </span>
-        <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono font-bold text-emerald-600">
-          AI
-        </span>
-      </div>
+    <span className={cn("inline-flex items-center gap-[10px]", className)}>
+      <span
+        className="inline-block size-9 sm:size-10 rounded-[12px] bg-[var(--color-brand-primary,#0b6b45)] shrink-0"
+        aria-hidden="true"
+      />
+      <span className="font-display font-semibold text-[22px] sm:text-[24px] leading-[30px] tracking-[-0.12px] text-[var(--color-text-primary,#0f2a1d)] whitespace-nowrap">
+        Sleek
+      </span>
     </span>
   );
 }
